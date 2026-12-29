@@ -41,8 +41,14 @@ jobs:
         shell: bash
         run: |
           set -euxo pipefail
-          timeout 180s godot --headless --editor --path . --install-android-build-template --quit
-
+          TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/4.4.1.stable"
+          test -f "$TEMPLATE_DIR/android_source.zip"
+          mkdir -p android/build
+          unzip -q "$TEMPLATE_DIR/android_source.zip" -d android/build
+          touch android/build/.gdignore
+          echo "4.4.1.stable" > android/.build_version
+          test -f android/build/gradlew
+          
       - name: Import project
         run: godot --headless --editor --path . --import
 
