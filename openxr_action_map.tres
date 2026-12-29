@@ -1,0 +1,15 @@
+[gd_resource type="OpenXRActionMap" format=3]
+
+[resource]
+action_sets = Array[Dictionary]([{
+"action_set_name": "gameplay",
+"actions": [{
+"action_name": "grip",
+"action_type": 2,
+"localized_name": "Grip"
+}, {
+"action_name": "trigger",
+"action_type": 1,
+"localized_name": "Trigger"
+}]
+}])
