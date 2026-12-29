@@ -19,4 +19,3 @@ environment/defaults/default_clear_color=Color(0.008, 0.012, 0.01, 1)
 
 [xr]
 openxr/enabled=true
-openxr/default_action_map="res://openxr_action_map.tres"
