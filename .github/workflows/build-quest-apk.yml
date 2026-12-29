@@ -55,7 +55,7 @@ jobs:
       - name: Export Quest APK
         run: |
           mkdir -p build
-          godot --headless --path . --export-debug Android build/TheHollow-Quest.apk
+          godot --headless --verbose --path . --export-debug Android build/TheHollow-Quest.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
