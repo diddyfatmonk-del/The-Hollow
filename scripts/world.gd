@@ -3,8 +3,10 @@ extends Node3D
 var player: Node3D
 var scare_timer := 0.0
 var message_label: Label
+var xr_started := false
 
 func _ready() -> void:
+	_start_openxr()
 	add_to_group("game")
 	_build_world()
 	player = get_node("Player")
@@ -12,6 +14,21 @@ func _ready() -> void:
 	var creature := get_node("Creature")
 	creature.player = player
 	creature.add_to_group("creature")
+
+func _start_openxr() -> void:
+	var xr_interface := XRServer.find_interface("OpenXR")
+	if xr_interface == null:
+		push_error("OpenXR interface was not found. This build will not enter immersive VR.")
+		return
+	if not xr_interface.is_initialized():
+		xr_started = xr_interface.initialize()
+	else:
+		xr_started = true
+	if xr_started:
+		get_viewport().use_xr = true
+		print("THE HOLLOW: OpenXR initialized; immersive rendering enabled.")
+	else:
+		push_error("OpenXR failed to initialize. Check the Quest OpenXR runtime and Android export settings.")
 
 func _process(delta: float) -> void:
 	scare_timer += delta
