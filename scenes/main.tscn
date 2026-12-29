@@ -16,16 +16,17 @@ height = 1.8
 script = ExtResource("1_world")
 
 [node name="Player" type="CharacterBody3D" parent="."]
-position = Vector3(0, 1.2, 3)
+position = Vector3(0, 0.8, 3)
 script = ExtResource("2_player")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
 shape = SubResource("CapsuleShape_player")
 
 [node name="XROrigin3D" type="XROrigin3D" parent="Player"]
+position = Vector3(0, -0.8, 0)
 
 [node name="XRCamera3D" type="XRCamera3D" parent="Player/XROrigin3D"]
-position = Vector3(0, 1.55, 0)
+current = true
 
 [node name="LeftHand" type="XRController3D" parent="Player/XROrigin3D"]
 tracker = &"left_hand"
